@@ -51,7 +51,7 @@ function aObj:SetupOptions()
 					end,
 					hidden = function() return not self.DBIcon end,
 				},
-				compartmenticon = self.isMnln and {
+				CompartmentIcon = self.isMorF and {
 					type = "toggle",
 					order = 5,
 					width = "double",
@@ -201,7 +201,7 @@ function aObj:SetupOptions()
 
 	local function postLoadFunc()
 		local method
-		if not aObj.isMnln then
+		if not aObj.isMorF then
 			method = "okay"
 		else
 			method = "OnCommit"
