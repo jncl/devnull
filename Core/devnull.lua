@@ -12,10 +12,6 @@ end
 
 function aObj:OnInitialize()
 
-	self:LevelDebug(1, "debugging is enabled")
-
-	self:LevelDebug(5, "OnInitialize")
-
 	-- get Locale strings
 	self.L = _G.LibStub:GetLibrary("AceLocale-3.0"):GetLocale(aName)
 
@@ -78,7 +74,6 @@ function aObj:OnInitialize()
 end
 
 function aObj:OnEnable()
-	self:LevelDebug(5, "OnEnable")
 
 	self:handleOOCEvent()
 
@@ -138,7 +133,6 @@ function aObj:OnEnable()
 end
 
 function aObj:OnDisable()
-	self:LevelDebug(5, "OnDisable")
 
 	-- re-add message groups
 	self.updateMsgGrps()
