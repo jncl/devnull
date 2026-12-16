@@ -139,14 +139,7 @@ function aObj.setupCheckFuncs()
 							for _, channel in _G.pairs{aObj.L["General"], aObj.L["LocalDefense"], aObj.L["WorldDefense"]} do
 								if aObj.prdb.cf1Channels[channel] then
 									-- use hooked function so as not to change existing value
-									if not aObj.isMnln
-									and not aObj.isClscBCA
-									and not aObj.isClsc
-									then
-										aObj.hooks.ChatFrame_RemoveChannel(_G.ChatFrame1, channel)
-									else
-										aObj.hooks[_G.ChatFrame1].RemoveChannel(_G.ChatFrame1, channel)
-									end
+									aObj.hooks[_G.ChatFrame1].RemoveChannel(_G.ChatFrame1, channel)
 									aObj:LevelDebug(2, "Removed CF1 Channel: [%s]", channel)
 								end
 							end
@@ -168,14 +161,7 @@ function aObj.setupCheckFuncs()
 						for _, channel in _G.pairs{aObj.L["General"], aObj.L["LocalDefense"], aObj.L["WorldDefense"]} do
 							if aObj.prdb.cf1Channels[channel] then
 								-- use hooked function so as not to change existing value
-								if not aObj.isMnln
-								and not aObj.isClscBCA
-								and not aObj.isClsc
-								then
-									aObj.hooks.ChatFrame_AddChannel(_G.ChatFrame1, channel)
-								else
-									aObj.hooks[_G.ChatFrame1].AddChannel(_G.ChatFrame1, channel)
-								end
+								aObj.hooks[_G.ChatFrame1].AddChannel(_G.ChatFrame1, channel)
 								aObj:LevelDebug(2, "Added CF1 Channel: [%s]", channel)
 							end
 						end
@@ -262,8 +248,8 @@ function aObj:CheckMode(event, ...)
 
 	cMAID = _G.C_Map.GetBestMapForUnit("player")
 
-	-- are we fighting a Pet Battle, on a Taxi, in a Vehicle or talking to an NPC?
-	for _, func in _G.ipairs{checkPetBattle, checkTaxi, checkVehicle, checkNPC} do
+	-- are we talking to an NPC, on a Taxi, in a Vehicle or fighting a Pet Battle?
+	for _, func in _G.ipairs{checkNPC, checkTaxi, checkVehicle, checkPetBattle} do
 		if func then
 			modeDetected = func(event, ...)
 			if modeDetected then
@@ -273,13 +259,13 @@ function aObj:CheckMode(event, ...)
 	end
 
 	if not modeDetected then
-		self:LevelDebug(3, "You Are Here: [%s, %s:%s, %s, %s, %d]",
+		self:LevelDebug(3, "You Are Here: [%s, %s:%s, %s, %d, %s]",
 			_G.GetZoneText() or "<Anon>",
 			_G.GetRealZoneText() or "<Anon>",
 			_G.GetSubZoneText() or "<Anon>",
 			_G.GetMinimapZoneText() or "<Anon>",
-			_G.select(1, _G.C_PvP.GetZonePVPInfo()),
-			_G.C_Map.GetBestMapForUnit("player")
+			_G.C_Map.GetBestMapForUnit("player"),
+			_G.select(1, _G.C_PvP.GetZonePVPInfo())
 		)
 		--> Event Handler <--
 		for _, func in _G.ipairs(modeTypes) do
@@ -314,7 +300,6 @@ function aObj:CheckEvent(...)
 	end
 
 	-- delay before checking mode, this allows the current state to be ascertained properly, especially Taxi mode
-	-- _G.C_Timer.After(0.25, function()
 	_G.RunNextFrame(function()
 		self:CheckMode(args)
 	end)
