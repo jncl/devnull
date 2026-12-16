@@ -3,16 +3,17 @@ local aName, aObj = ...
 local _G = _G
 
 local buildInfo = {
-	-- wow_classic_beta    	= {"MOP Classic Beta",          	"5.5.0",  62071},
 	-- wow_beta            	= {"Midnight Beta",             	"12.0.1", 66220},
+	-- wow_classic_beta    	= {"Forever Beta",					"1.60.1", 70532},
 	wow_classic_ptr     	= {"PTR (MoP Classic)",				"5.5.4",  67849},
-	wow_classic_era_ptr 	= {"PTR (Classic Era)",         	"2.5.6",  69110},
-	wow_ptr             	= {"PTR (Midnight 12.1.0)",			"12.1.0", 69587},
-	wow_ptr_x           	= {"PTR (Midnight 12.1.5",      	"12.1.5", 69594},
-	wow_classic_anniversary	= {"Burning Crusade Anniversary",	"2.5.6",  69546},
-	wow_classic_era     	= {"World of Warcraft Classic", 	"1.15.9", 69547},
-	wow_classic         	= {"Mists of Panderia Classic", 	"5.5.4",  69585},
-	wow                 	= {"World of Warcraft",         	"12.1.0", 69814},
+	wow_classic_era_ptr 	= {"PTR (Classic Era)",         	"2.5.6",  71321},
+	wow_ptr             	= {"PTR (Midnight 12.1.7)",			"12.1.7", 71238},
+	wow_ptr_x           	= {"PTR (Midnight 12.2.0)",      	"12.2.0", 71371},
+	wow_classic_era     	= {"World of Warcraft Classic", 	"1.15.9", 71313},
+	wow_forever         	= {"World of Warcraft Forever", 	"1.60.1", 71427},
+	wow_classic_anniversary	= {"Burning Crusade Anniversary",	"2.5.6",  71321},
+	wow_classic         	= {"Mists of Panderia Classic", 	"5.5.4",  71317},
+	wow                 	= {"World of Warcraft",         	"12.1.7", 71423},
 	curr                	= {"curr", _G.GetBuildInfo()},
 }
 
