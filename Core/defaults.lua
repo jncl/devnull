@@ -25,7 +25,7 @@ function aObj:SetupDefaults()
 		chatback     	= true,
 		shrink       	= false,
 		minimapicon     = {hide = false, minimapPos = 240, radius = 80},
-		compartmenticon = self.isMnln and false or nil,
+		CompartmentIcon = self.isMorF and true or nil,
 		noBguard     	= true,
 		noDiscovery  	= true,
 		noDrunk      	= true,
@@ -96,9 +96,7 @@ function aObj:SetupDefaults()
 		["ZONE_CHANGED_NEW_AREA"] 				= {check = true,  default=true},  -- used to handle changes of area
 	}
 
-	if self.isClscERA
-	or self.isClscBCA
-	then
+	if not self.isMorC then
 		self.nullHubsByID = {
 			[1453]                 				= true, -- Stormwind City, Eastern Kingdoms (Alliance)
 			[1454]                 				= true, -- Orgrimmar, Kalimdor (Horde)
@@ -119,7 +117,9 @@ function aObj:SetupDefaults()
 		}
 	end
 
-	if self.isClscERA then
+	if self.isClscERA
+	or self.isFrvr
+	then
 		return
 	end
 
